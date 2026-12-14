@@ -1,16 +1,12 @@
 function giveChange(amount) {
-  const bills = [1, 5, 10, 20, 50, 100];
+  const bills = [100, 50, 20, 10, 5, 1];
   const outCome = [];
   
-  for (let i = bills.length-1; i > -1; i--) {
-    outCome[i] = Math.floor(amount/bills[i]);
+  for (let i = 0; i < bills.length; i++) {
+    outCome.push(Math.floor(amount/bills[i]));
     amount %= bills[i];
   }
   
-  return outCome;
+  return outCome.reverse();
   
 }
-​
-console.log(giveChange(365));
-​
-​
